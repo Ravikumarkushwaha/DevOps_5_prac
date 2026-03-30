@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Feedback Form</title>
+  <style>
+  body {
+    font-family: Arial;
+    text-align: center;
+  }
+  button {
+    background-color: blue;
+    color: white;
+    padding: 10px;
+  }
+  #output {
+    white-space: pre-line;
+  }
+  </style>
+</head>
+<body>
+  <h1>Student Feedback Form</h1>
+  <input type="text" id="name" placeholder="Enter Name"><br><br>
+  <input type="email" id="email" placeholder="Enter Email"><br><br>
+  <input type="text" id="studentId" placeholder="Enter Student ID"><br><br>
+  <input type="text" id="course" placeholder="Enter Course"><br><br>
+  <select id="rating">
+    <option value="">Select Rating</option>
+    <option value="Excellent">Excellent</option>
+    <option value="Good">Good</option>
+    <option value="Average">Average</option>
+    <option value="Poor">Poor</option>
+  </select><br><br>
+  <textarea id="feedback" placeholder="Write feedback" rows="4" cols="30"></textarea><br><br>
+  <button onclick="show()">Submit</button>
+
+  <p id="output"></p>
+  <script>
+  function show() {
+    var name = document.getElementById("name").value;
+    var email = document.getElementById("email").value;
+    var studentId = document.getElementById("studentId").value;
+    var course = document.getElementById("course").value;
+    var rating = document.getElementById("rating").value;
+    var feedback = document.getElementById("feedback").value;
+
+    document.getElementById("output").innerText =
+      "Name: " + name +
+      "\nEmail: " + email +
+      "\nStudent ID: " + studentId +
+      "\nCourse: " + course +
+      "\nRating: " + rating +
+      "\nFeedback: " + feedback;
+  }
+  </script>
+</body>
+</html>
